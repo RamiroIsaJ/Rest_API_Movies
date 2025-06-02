@@ -34,7 +34,7 @@ function Navbar() {
           <div className="navbar-container container">
             <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
               <MdFingerprint className="navbar-icon" />
-              REACT TUTORIAL
+              Companion App
             </Link>
             <div className="menu-icon" onClick={handleClick}>
               {click ? <FaTimes /> : <FaBars />}
@@ -51,7 +51,7 @@ function Navbar() {
                   className="nav-links"
                   onClick={closeMobileMenu}
                 >
-                  Services
+                  Movies
                 </Link>
               </li>
               <li className="nav-item">
@@ -60,7 +60,7 @@ function Navbar() {
                   className="nav-links"
                   onClick={closeMobileMenu}
                 >
-                  Products
+                  People
                 </Link>
               </li>
               <li className="nav-btn">

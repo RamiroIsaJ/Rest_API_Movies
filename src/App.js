@@ -1,7 +1,7 @@
 import React from "react";
 import "./App.css";
 import Navbar from "./components/Navbar";
-import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./components/pages/HomePage/Home";
 import Services from "./components/pages/Services/Services";
 import Products from "./components/pages/Products/Products";
@@ -9,15 +9,15 @@ import SignUp from "./components/pages/SignUp/SignUp";
 
 function App() {
   return (
-    <Router>
+    <BrowserRouter>
       <Navbar />
-      <Routes>
-        <Route path="/" exact component={Home} />
-        <Route path="/services" component={Services} />
-        <Route path="/products" component={Products} />
-        <Route path="/sign-up" component={SignUp} />
+        <Routes>
+        <Route exact path="/" element={<Home/>} />
+        <Route path="/services" element={<Services/>}/>
+        <Route path="/products" element={<Products/>} />
+        <Route path="/sign-up" element={<SignUp/>} />
       </Routes>
-    </Router>
+    </BrowserRouter>
   );
 }
 

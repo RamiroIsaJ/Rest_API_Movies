@@ -75,10 +75,10 @@ function Footer() {
         <div className="social-media-wrap">
           <div className="footer-logo">
             <Link to="/" className="social-logo">
-              <MdFingerprint className="company-logo" /> REACT TUTORIAL
+              <MdFingerprint className="company-logo" /> MOVIES APP - REACT
             </Link>
           </div>
-          <small className="website-rights">REACT TUTORIAL © 2020</small>
+          <small className="website-rights">Companion App © 2025</small>
           <div className="social-icons">
             <Link
               to="/"
