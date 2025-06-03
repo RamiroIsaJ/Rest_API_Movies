@@ -68,6 +68,8 @@
 }
 
 .btn-link {
+  background-color: #8fb5e0;
+  color: #fff;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -90,7 +92,7 @@
 }
 
 .primary {
-  background-color: #242424;
+  background-color: #4d5cb3;
   color: #fff;
   border: none;
 }

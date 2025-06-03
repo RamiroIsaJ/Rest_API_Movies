@@ -16,10 +16,10 @@ export const homeObjTwo = {
   lightBg: false,
   lightText: true,
   lightTextDesc: true,
-  topLine: "100% SECURE",
-  headline: "Stay protected 24/7",
+  topLine: "100% Friendly",
+  headline: "Stay connected 24/7",
   description:
-    "We've got you covered no matter where you are. Over 140 locations worldwide to ensure you have access anytime.",
+    "Over 140 locations worldwide to ensure you have access anytime.",
   buttonLabel: "Learn More",
   imgStart: "",
   src: "images/svg-5.svg",

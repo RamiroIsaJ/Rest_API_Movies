@@ -9,7 +9,6 @@ function Home() {
   return (
     <>
       <Carouselm />
-      <HeroSection {...homeObjOne} />
       <HeroSection {...homeObjThree} />
       <HeroSection {...homeObjTwo} />
       <Pricing />

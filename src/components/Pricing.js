@@ -46,7 +46,7 @@ function Pricing() {
                     <li>Years active</li>
                     <li>Type</li>
                   </ul>
-                  <Button buttonSize="btn--wide" buttonColor="secondary">
+                  <Button buttonSize="btn--wide" buttonColor="primary">
                     View details
                   </Button>
                 </div>

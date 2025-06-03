@@ -145,6 +145,7 @@
   }
 
   .nav-btn {
+    color: aliceblue;
     display: flex;
     justify-content: center;
     align-items: center;
