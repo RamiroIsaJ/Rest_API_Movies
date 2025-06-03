@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
 import {Container} from 'react-bootstrap';
+import Header from './Header';
+import Table from './Table';
 import Add from './AddS'
 import Edit from './EditS';
 
 import { moviesData } from '../../../data/movies';
 
-const Service = () => {
+const Service = ({ setIsAuthenticated }) => {
   const [movies, setMovies] = useState(moviesData);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [isAdding, setIsAdding] = useState(false);
@@ -54,6 +56,19 @@ const Service = () => {
   return (
     <>
     <Container>
+      {!isAdding && !isEditing && (
+        <>
+          <Header
+            setIsAdding={setIsAdding}
+            setIsAuthenticated={setIsAuthenticated}
+          />
+          <Table
+            movies={movies}
+            handleEdit={handleEdit}
+            handleDelete={handleDelete}
+          />
+        </>
+      )}
       {isAdding && (
         <Add
           movies={movies}
@@ -64,7 +79,7 @@ const Service = () => {
       {isEditing && (
         <Edit
           movies={movies}
-          selecMovie={selectedMovie}
+          selectedMovies={selectedMovie}
           setMovies={setMovies}
           setIsEditing={setIsEditing}
         />

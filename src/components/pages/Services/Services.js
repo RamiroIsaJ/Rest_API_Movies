@@ -1,21 +1,24 @@
-import React from "react";
+import React, { useState, useEffect} from 'react';
 import HeroSection from "../../HeroSection";
 import Pricing from "../../Pricing";
 import Footer from "../Footer/Footer";
-import {homeObjTwo } from "./Data";
-import SignUp from "../SignUp/SignUp";
+import {homeObjThree, homeObjTwo} from "./Data";
 import Service from "./Service";
 
-import Home from "../HomePage/Home";
 function Services() {
-   const [isAuthenticated, setIsAuthenticated] = useState(SignUp.isAuthenticated);
-   console.log(isAuthenticated)
+  const [isAuthenticated, setIsAuthenticated] = useState(localStorage.getItem('is_authenticated'));
+  useEffect(() => {
+      setIsAuthenticated(JSON.parse(localStorage.getItem('is_authenticated')));
+    }, []);
+ 
+
   return (
      <>
+     <HeroSection {...homeObjTwo} />
       {isAuthenticated ? (
-        <HeroSection {...homeObjOne} />
+        <Service setIsAuthenticated={setIsAuthenticated}/>
       ) : (
-        <Service />
+        <HeroSection {...homeObjThree} />
       )}
       <Pricing />
       <Footer />
