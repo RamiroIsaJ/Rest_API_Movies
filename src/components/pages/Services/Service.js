@@ -55,35 +55,13 @@ const Service = ({ setIsAuthenticated }) => {
 
   return (
     <div className="container">
-      {!isAdding && !isEditing && (
         <>
-          <Header
-            setIsAdding={setIsAdding}
-            setIsAuthenticated={setIsAuthenticated}
-          />
           <Table
             movies={movies}
             handleEdit={handleEdit}
             handleDelete={handleDelete}
           />
         </>
-      )}
-      {isAdding && (
-        <Add
-          movies={movies}
-          setMovies={setMovies}
-          setIsAdding={setIsAdding}
-        />
-      )}
-      {isEditing && (
-        <Edit
-          movies={movies}
-          selectedMovies={selectedMovie}
-          setMovies={setMovies}
-          setIsEditing={setIsEditing}
-        />
-      )}
-
     </div>
   );
 }
