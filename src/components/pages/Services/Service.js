@@ -54,8 +54,7 @@ const Service = ({ setIsAuthenticated }) => {
   };
 
   return (
-    <>
-    <Container>
+    <div className="container">
       {!isAdding && !isEditing && (
         <>
           <Header
@@ -85,8 +84,7 @@ const Service = ({ setIsAuthenticated }) => {
         />
       )}
 
-    </Container>
-    </>
+    </div>
   );
 }
 

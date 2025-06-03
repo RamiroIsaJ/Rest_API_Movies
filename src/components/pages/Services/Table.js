@@ -11,11 +11,11 @@ const Table = ({ movies, handleEdit, handleDelete }) => {
         <thead>
           <tr>
             <th>No.</th>
-            <th>Movie Name</th>
-            <th>Movie Genre</th>
-            <th>Movie Year</th>
-            <th>Movie Director</th>
-            <th>Movie Synopsis</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Salary</th>
+            <th>Date</th>
             <th colSpan={2} className="text-center">
               Actions
             </th>
@@ -29,8 +29,8 @@ const Table = ({ movies, handleEdit, handleDelete }) => {
                 <td>{movie.movieName}</td>
                 <td>{movie.movieGene}</td>
                 <td>{movie.movieYear}</td>
-                <td>{movie.movieDire}</td>
-                <td>{movie.movieSinop}</td>
+                <td>{movie.movieDir}</td>
+                <td>{movie.movieSinop} </td>
                 <td className="text-right">
                   <button
                     onClick={() => handleEdit(movie.id)}
