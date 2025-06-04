@@ -1,7 +1,15 @@
 import React from 'react';
 import Swal from 'sweetalert2';
+import { homeObjThree } from "./Data";
+import Button from 'react-bootstrap/Button';
+import Footer from '../Footer/Footer';
 
-const SignOut = ({ setIsAuthenticated }) => {
+const SignOut = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(localStorage.getItem('is_authenticated'));
+    useEffect(() => {
+        setIsAuthenticated(JSON.parse(localStorage.getItem('is_authenticated')));
+      }, []);
+
   const handleLogout = () => {
     Swal.fire({
       icon: 'question',
@@ -27,13 +35,21 @@ const SignOut = ({ setIsAuthenticated }) => {
   };
 
   return (
-    <button
-      style={{ marginLeft: '12px' }}
-      className="muted-button"
-      onClick={handleLogout}
-    >
-      SignOut
-    </button>
+      <>
+      {isAuthenticated ? (
+          <div style={{ marginTop: '30px', marginBottom: '18px' }}>
+              <Button
+                variant="primary"
+                onClick={handleLogout}
+              >
+                Click
+              </Button>
+        </div>
+      ) : (
+       <HeroSection {...homeObjThree} />
+      )}
+      <Footer />
+    </>
   );
 };
 

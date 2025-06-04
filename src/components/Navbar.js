@@ -5,7 +5,8 @@ import "./Navbar.css";
 import { MdFingerprint } from "react-icons/md";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { IconContext } from "react-icons/lib";
-function Navbar({isAuthenticated, setIsAuthenticated}) {
+
+function Navbar() {
   const [click, setClick] = useState(false);
   const [button, setButton] = useState(true);
 
@@ -62,13 +63,13 @@ function Navbar({isAuthenticated, setIsAuthenticated}) {
                   People
                 </Link>
               </li>
-              <li className="nav-btn-in">
+              <li className="nav-button">
                 {button ? (
                   <Link to="/sign-up" className="btn-link">
                     <Button buttonStyle="btn--outline"
                     onClick={closeMobileMenu}
                     >
-                    SIGN UP
+                    SingUP
                     </Button>
                   </Link>
                 ) : (
@@ -78,18 +79,18 @@ function Navbar({isAuthenticated, setIsAuthenticated}) {
                       buttonSize="btn--mobile"
                       onClick={closeMobileMenu}
                     >
-                    SIGN UP
+                    SignUP
                     </Button>
                   </Link>
                 )}
               </li>
-              <li className="nav-btn-out">
+              <li className="nav-button">
                 {button ? (
                   <Link to="/sign-out" className="btn-link">
                     <Button buttonStyle="btn--outline"
                     onClick={closeMobileMenu}
                     >
-                    SIGN OUT
+                    SignOUT
                     </Button>
                   </Link>
                 ) : (
@@ -99,7 +100,7 @@ function Navbar({isAuthenticated, setIsAuthenticated}) {
                       buttonSize="btn--mobile"
                       onClick={closeMobileMenu}
                     >
-                    SIGN OUT
+                    SignOUT
                     </Button>
                   </Link>
                 )}
