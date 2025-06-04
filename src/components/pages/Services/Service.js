@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
 import {Container} from 'react-bootstrap';
-import Header from './Header';
 import Table from './Table';
 import Add from './AddS'
 import Edit from './EditS';
@@ -58,10 +57,26 @@ const Service = ({ setIsAuthenticated }) => {
         <>
           <Table
             movies={movies}
+            setIsAdding={setIsAdding}
             handleEdit={handleEdit}
             handleDelete={handleDelete}
           />
         </>
+      {isAdding && (
+        <Add
+          movies={movies}
+          setMovies={setMovies}
+          setIsAdding={setIsAdding}
+        />
+      )}
+      {isEditing && (
+        <Edit
+          movies={movies}
+          selecMovie={selectedMovie}
+          setMovies={setMovies}
+          setIsEditing={setIsEditing}
+        />
+      )}
     </div>
   );
 }

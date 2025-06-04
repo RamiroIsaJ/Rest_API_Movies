@@ -2,7 +2,7 @@ import React from 'react';
 
 import SignOut from '../SignOut/SignOut';
 
-const Header = ({ setIsAdding, setIsAuthenticated }) => {
+const Head = ({ setIsAdding, setIsAuthenticated }) => {
   return (
     <header>
       <h1>EMovies Management Software</h1>
@@ -14,4 +14,4 @@ const Header = ({ setIsAdding, setIsAuthenticated }) => {
   );
 };
 
-export default Header;
+export default Head;

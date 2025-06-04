@@ -57,7 +57,7 @@ const Edit = ({ movies, selecMovie, setMovies, setIsEditing}) => {
           <Container>
           <Row className="justify-content-md-center mt-5">
             <Col xs={12} md={6}>
-              <h2 className="text-center mb-4">Login</h2>
+              <h2 className="text-center mb-4">Edit No. {id} Movie</h2>
               <Form onSubmit={handleUpdate}>
                 <Form.Group className="mb-3" controlId="formBasicEmail">
                   <Form.Label>Movie name </Form.Label>

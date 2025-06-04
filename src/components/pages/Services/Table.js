@@ -1,21 +1,33 @@
 import React from 'react';
+import Button from 'react-bootstrap/Button';
 
-const Table = ({ movies, handleEdit, handleDelete }) => {
+const Table = ({ movies, setIsAdding, handleEdit, handleDelete }) => {
   movies.forEach((movie, i) => {
     movie.id = i + 1;
   });
 
   return (
-    <div className="contain-table">
-      <table className="striped-table">
+    <div className="d-flex flex-column vh-100 bg-light justify-content-center align-items-center">
+        <h1>EMovies Management Software</h1>
+          <div style={{ marginTop: '30px', marginBottom: '18px' }}>
+              <Button
+                variant="primary"
+                onClick={() => setIsAdding(true)}
+              >
+                Add new movie
+              </Button>
+        </div>
+        <h4>Movies List</h4>
+        <div className="table-responsive w-75 mt-2 bg-white rounded p-3">
+        <table className="table">
         <thead>
           <tr>
             <th>No.</th>
-            <th>First Name</th>
-            <th>Last Name</th>
-            <th>Email</th>
-            <th>Salary</th>
-            <th>Date</th>
+            <th>Name</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>Director</th>
+            <th>Synopsis</th>
             <th colSpan={2} className="text-center">
               Actions
             </th>
@@ -29,23 +41,23 @@ const Table = ({ movies, handleEdit, handleDelete }) => {
                 <td>{movie.movieName}</td>
                 <td>{movie.movieGene}</td>
                 <td>{movie.movieYear}</td>
-                <td>{movie.movieDir}</td>
+                <td>{movie.movieDire}</td>
                 <td>{movie.movieSinop} </td>
                 <td className="text-right">
-                  <button
+                  <Button
+                    variant="primary"
                     onClick={() => handleEdit(movie.id)}
-                    className="button muted-button"
                   >
                     Edit
-                  </button>
+                  </Button>
                 </td>
                 <td className="text-left">
-                  <button
+                  <Button
+                    variant="danger"
                     onClick={() => handleDelete(movie.id)}
-                    className="button muted-button"
                   >
                     Delete
-                  </button>
+                  </Button>
                 </td>
               </tr>
             ))
@@ -55,9 +67,11 @@ const Table = ({ movies, handleEdit, handleDelete }) => {
             </tr>
           )}
         </tbody>
-      </table>
+        </table>
+      </div>
     </div>
   );
 };
 
 export default Table;
+

@@ -144,8 +144,19 @@
     font-size: 2rem;
   }
 
-  .nav-btn {
+  .nav-btn-in {
     color: aliceblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* width: 30%; */
+    height: 100px;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .nav-btn-out {
+    color: rgb(233, 124, 133);
     display: flex;
     justify-content: center;
     align-items: center;

@@ -5,14 +5,12 @@ import "./Navbar.css";
 import { MdFingerprint } from "react-icons/md";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { IconContext } from "react-icons/lib";
-
-function Navbar() {
+function Navbar({isAuthenticated, setIsAuthenticated}) {
   const [click, setClick] = useState(false);
   const [button, setButton] = useState(true);
 
   const handleClick = () => setClick(!click);
   const closeMobileMenu = () => setClick(false);
-
   const showButton = () => {
     if (window.innerWidth <= 960) {
       setButton(false);
@@ -27,6 +25,7 @@ function Navbar() {
     return () => window.removeEventListener("resize", showButton);
   }, []);
 
+  
   return (
     <>
       <IconContext.Provider value={{ color: "#fff" }}>
@@ -34,7 +33,7 @@ function Navbar() {
           <div className="navbar-container container">
             <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
               <MdFingerprint className="navbar-icon" />
-              Movies Companion APP
+              Movies APP
             </Link>
             <div className="menu-icon" onClick={handleClick}>
               {click ? <FaTimes /> : <FaBars />}
@@ -63,10 +62,14 @@ function Navbar() {
                   People
                 </Link>
               </li>
-              <li className="nav-btn">
+              <li className="nav-btn-in">
                 {button ? (
                   <Link to="/sign-up" className="btn-link">
-                    <Button buttonStyle="btn--outline">SIGN UP</Button>
+                    <Button buttonStyle="btn--outline"
+                    onClick={closeMobileMenu}
+                    >
+                    SIGN UP
+                    </Button>
                   </Link>
                 ) : (
                   <Link to="/sign-up" className="btn-link">
@@ -75,7 +78,28 @@ function Navbar() {
                       buttonSize="btn--mobile"
                       onClick={closeMobileMenu}
                     >
-                      SIGN UP
+                    SIGN UP
+                    </Button>
+                  </Link>
+                )}
+              </li>
+              <li className="nav-btn-out">
+                {button ? (
+                  <Link to="/sign-out" className="btn-link">
+                    <Button buttonStyle="btn--outline"
+                    onClick={closeMobileMenu}
+                    >
+                    SIGN OUT
+                    </Button>
+                  </Link>
+                ) : (
+                  <Link to="/sign-out" className="btn-link">
+                    <Button
+                      buttonStyle="btn--outline"
+                      buttonSize="btn--mobile"
+                      onClick={closeMobileMenu}
+                    >
+                    SIGN OUT
                     </Button>
                   </Link>
                 )}
