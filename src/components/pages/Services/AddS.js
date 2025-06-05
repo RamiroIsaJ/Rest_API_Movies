@@ -93,10 +93,10 @@ const Add = ({ movies, setMovies, setIsAdding }) => {
                   />
                 </Form.Group>
                 <Form.Group className="mb-5">
-                  <Button variant="primary" type="submit" value="Add" className="w-100">
+                  <Button variant="primary" type="submit" value="Add" className="w-50">
                     Enter
                   </Button>
-                 <Button variant="danger" type="reset" value="Cancel" className="w-100">
+                 <Button variant="danger" type="reset" value="Cancel" className="w-50">
                     Cancel
                   </Button>
                 </Form.Group> 

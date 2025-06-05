@@ -60,7 +60,7 @@ function Navbar() {
                   className="nav-links"
                   onClick={closeMobileMenu}
                 >
-                  People
+                  Actors
                 </Link>
               </li>
               <li className="nav-button">

@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
-import {Container} from 'react-bootstrap';
 import Table from './Table';
 import Add from './AddS'
 import Edit from './EditS';
 
 import { moviesData } from '../../../data/movies';
 
-const Service = ({ setIsAuthenticated }) => {
+const Service = () => {
   const [movies, setMovies] = useState(moviesData);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [isAdding, setIsAdding] = useState(false);

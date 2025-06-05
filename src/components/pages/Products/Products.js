@@ -1,14 +1,15 @@
 import React from "react";
-import HeroSection from "../../HeroSection";
-import Pricing from "../../Pricing";
+import ActorSection from "../../ActorSection";
 import Footer from "../Footer/Footer";
-import { homeObjTwo } from "./Data";
+import { actorObjOne, actorObjTwo, actorObjThree, actorObjFour } from "../HomePage/DataActors";
 
 function Products() {
   return (
     <>
-      <Pricing />
-      <HeroSection {...homeObjTwo} />
+      <ActorSection {...actorObjThree} />
+      <ActorSection {...actorObjOne} />
+      <ActorSection {...actorObjFour} />
+      <ActorSection {...actorObjTwo} />
       <Footer />
     </>
   );

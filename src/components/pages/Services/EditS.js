@@ -100,10 +100,10 @@ const Edit = ({ movies, selecMovie, setMovies, setIsEditing}) => {
                   />
                 </Form.Group>
                 <Form.Group className="mb-5">
-                  <Button variant="primary" type="submit" value="Update" className="w-100">
+                  <Button variant="primary" type="submit" value="Update" className="w-50">
                     Update
                   </Button>
-                 <Button variant="danger" type="reset" value="Cancel" className="w-100">
+                 <Button variant="danger" type="reset" value="Cancel" className="w-50">
                     Cancel
                   </Button>
                 </Form.Group> 

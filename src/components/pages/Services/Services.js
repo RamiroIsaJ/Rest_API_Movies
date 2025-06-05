@@ -1,8 +1,7 @@
 import React, { useState, useEffect} from 'react';
-import HeroSection from "../../HeroSection";
-import Pricing from "../../Pricing";
+import ActorSection from '../../ActorSection';
 import Footer from "../Footer/Footer";
-import {homeObjThree, homeObjTwo} from "./Data";
+import { movieObjOne, movieObjTwo, movieObjThree, movieObjFour } from '../HomePage/DataMovies';
 import Service from "./Service";
 
 function Services() {
@@ -14,13 +13,14 @@ function Services() {
 
   return (
      <>
-     <HeroSection {...homeObjTwo} />
+      <ActorSection {...movieObjThree} />
+      <ActorSection {...movieObjOne} />
+      <ActorSection {...movieObjFour} />
       {isAuthenticated ? (
-        <Service setIsAuthenticated={setIsAuthenticated}/>
+        <Service />
       ) : (
-        <HeroSection {...homeObjThree} />
+          <ActorSection {...movieObjTwo} />
       )}
-      <Pricing />
       <Footer />
     </>
   );
