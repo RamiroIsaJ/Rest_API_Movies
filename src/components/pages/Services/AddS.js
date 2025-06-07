@@ -3,16 +3,17 @@ import Swal from 'sweetalert2';
 import { Form, Button, Container, Row, Col } from 'react-bootstrap';
 
 const Add = ({ movies, setMovies, setIsAdding }) => {
+
   const [movieName, setMovieName] = useState('');
-  const [movieGene, setMovieGene] = useState('');
   const [movieYear, setMovieYear] = useState('');
-  const [movieDire, setMovieDire] = useState('');
   const [movieSinop, setMovieSinop] = useState('');
+  const [movieImg, setMovieImg] = useState('');
+  const [movieHome, setMovieHome] = useState('');
 
   const handleAdd = e => {
     e.preventDefault();
 
-    if (!movieName || !movieGene || !movieYear || !movieDire || !movieSinop) {
+    if (!movieName || !movieYear || !movieSinop || !movieImg || !movieHome ) {
       return Swal.fire({
         icon: 'error',
         title: 'Error!',
@@ -25,10 +26,10 @@ const Add = ({ movies, setMovies, setIsAdding }) => {
     const newMovie = {
       id,
       movieName,
-      movieGene,
       movieYear,
-      movieDire,
       movieSinop,
+      movieImg,
+      movieHome
     };
 
     movies.push(newMovie);
@@ -61,14 +62,6 @@ const Add = ({ movies, setMovies, setIsAdding }) => {
                   />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="formBasicEmail">
-                  <Form.Label>Movie genre </Form.Label>
-                  <Form.Control
-                    type="text"
-                    placeholder="Enter genre"
-                    onChange={e => setMovieGene(e.target.value)}
-                  />
-                </Form.Group>
-                <Form.Group className="mb-3" controlId="formBasicEmail">
                   <Form.Label>Movie year </Form.Label>
                   <Form.Control
                     type="number"
@@ -77,19 +70,27 @@ const Add = ({ movies, setMovies, setIsAdding }) => {
                   />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="formBasicEmail">
-                  <Form.Label>Movie director </Form.Label>
-                  <Form.Control
-                    type="text"
-                    placeholder="Enter name director"
-                    onChange={e => setMovieDire(e.target.value)}
-                  />
-                </Form.Group>
-                <Form.Group className="mb-3" controlId="formBasicEmail">
                   <Form.Label>Movie synopsis </Form.Label>
                   <Form.Control
                     type="text"
                     placeholder="Enter synopsis"
                     onChange={e => setMovieSinop(e.target.value)}
+                  />
+                </Form.Group>
+                <Form.Group className="mb-3" controlId="formBasicEmail">
+                  <Form.Label>Movie image </Form.Label>
+                  <Form.Control
+                    type="url"
+                    placeholder="www.movies.com/image.png"
+                    onChange={e => setMovieImg(e.target.value)}
+                  />
+                </Form.Group>
+                <Form.Group className="mb-3" controlId="formBasicEmail">
+                  <Form.Label>Movie page </Form.Label>
+                  <Form.Control
+                    type="url"
+                    placeholder="www.movies.com"
+                    onChange={e => setMovieHome(e.target.value)}
                   />
                 </Form.Group>
                 <Form.Group className="mb-5">

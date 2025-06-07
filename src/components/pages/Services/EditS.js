@@ -6,15 +6,15 @@ const Edit = ({ movies, selecMovie, setMovies, setIsEditing}) => {
   const id = selecMovie.id;
 
   const [movieName, setMovieName] = useState(selecMovie.movieName);
-  const [movieGene, setMovieGene] = useState(selecMovie.movieGene);
   const [movieYear, setMovieYear] = useState(selecMovie.movieYear);
-  const [movieDire, setMovieDire] = useState(selecMovie.movieDire);
   const [movieSinop, setMovieSinop] = useState(selecMovie.movieSinop);
+  const [movieImg, setMovieImg] = useState(selecMovie.movieImg);
+  const [movieHome, setMovieHome] = useState(selecMovie.movieHome);
 
   const handleUpdate = e => {
     e.preventDefault();
 
-    if (!movieName || !movieGene || !movieYear || !movieDire || !movieSinop) {
+    if (!movieName || !movieYear || !movieSinop || !movieImg || !movieHome) {
       return Swal.fire({
         icon: 'error',
         title: 'Error!',
@@ -26,10 +26,10 @@ const Edit = ({ movies, selecMovie, setMovies, setIsEditing}) => {
     const movie = {
       id,
       movieName,
-      movieGene,
       movieYear,
-      movieDire,
       movieSinop,
+      movieImg, 
+      movieHome
     };
 
     for (let i = 0; i < movies.length; i++) {
@@ -68,14 +68,6 @@ const Edit = ({ movies, selecMovie, setMovies, setIsEditing}) => {
                   />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="formBasicEmail">
-                  <Form.Label>Movie genre </Form.Label>
-                  <Form.Control
-                    type="text"
-                    value={movieGene}
-                    onChange={e => setMovieGene(e.target.value)}
-                  />
-                </Form.Group>
-                <Form.Group className="mb-3" controlId="formBasicEmail">
                   <Form.Label>Movie year </Form.Label>
                   <Form.Control
                     type="number"
@@ -84,19 +76,27 @@ const Edit = ({ movies, selecMovie, setMovies, setIsEditing}) => {
                   />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="formBasicEmail">
-                  <Form.Label>Movie director </Form.Label>
-                  <Form.Control
-                    type="text"
-                    value={movieDire}
-                    onChange={e => setMovieDire(e.target.value)}
-                  />
-                </Form.Group>
-                <Form.Group className="mb-3" controlId="formBasicEmail">
                   <Form.Label>Movie synopsis </Form.Label>
                   <Form.Control
                     type="text"
                     value={movieSinop}
                     onChange={e => setMovieSinop(e.target.value)}
+                  />
+                </Form.Group>
+                <Form.Group className="mb-3" controlId="formBasicEmail">
+                  <Form.Label>Movie image </Form.Label>
+                  <Form.Control
+                    type="url"
+                    value={movieImg}
+                    onChange={e => setMovieImg(e.target.value)}
+                  />
+                </Form.Group>
+                <Form.Group className="mb-3" controlId="formBasicEmail">
+                  <Form.Label>Movie page </Form.Label>
+                  <Form.Control
+                    type="url"
+                    value={movieHome}
+                    onChange={e => setMovieHome(e.target.value)}
                   />
                 </Form.Group>
                 <Form.Group className="mb-5">

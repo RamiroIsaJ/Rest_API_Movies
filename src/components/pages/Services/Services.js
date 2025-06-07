@@ -1,7 +1,6 @@
 import React, { useState, useEffect} from 'react';
-import ActorSection from '../../ActorSection';
 import Footer from "../Footer/Footer";
-import { movieObjOne, movieObjTwo, movieObjThree, movieObjFour } from '../HomePage/DataMovies';
+import ViewServices from './ViewServices';
 import Service from "./Service";
 
 function Services() {
@@ -13,14 +12,12 @@ function Services() {
 
   return (
      <>
-      <ActorSection {...movieObjThree} />
-      <ActorSection {...movieObjOne} />
-      <ActorSection {...movieObjFour} />
       {isAuthenticated ? (
         <Service />
       ) : (
-          <ActorSection {...movieObjTwo} />
+          null
       )}
+      <ViewServices />
       <Footer />
     </>
   );

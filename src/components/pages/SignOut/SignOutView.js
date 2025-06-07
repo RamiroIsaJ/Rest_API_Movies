@@ -54,10 +54,10 @@ const SignOutView = ({setIsAuthenticated}) => {
           <tr>
             <th>No.</th>
             <th>Name</th>
-            <th>Genre</th>
             <th>Year</th>
-            <th>Director</th>
             <th>Synopsis</th>
+            <th>Image</th>
+            <th>Home page</th>
             <th colSpan={2} className="text-center">
               Actions
             </th>
@@ -69,10 +69,9 @@ const SignOutView = ({setIsAuthenticated}) => {
               <tr key={movie.id}>
                 <td>{i + 1}</td>
                 <td>{movie.movieName}</td>
-                <td>{movie.movieGene}</td>
                 <td>{movie.movieYear}</td>
-                <td>{movie.movieDire}</td>
                 <td>{movie.movieSinop} </td>
+                <td>{movie.movieHome} </td>
               </tr>
             ))
           ) : (

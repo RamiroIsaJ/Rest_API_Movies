@@ -4,10 +4,10 @@ import Table from './Table';
 import Add from './AddS'
 import Edit from './EditS';
 
-import { moviesData } from '../../../data/movies';
+import { moviesPred } from '../../../data/movies';
 
 const Service = () => {
-  const [movies, setMovies] = useState(moviesData);
+  const [movies, setMovies] = useState(moviesPred);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [isAdding, setIsAdding] = useState(false);
   const [isEditing, setIsEditing] = useState(false);

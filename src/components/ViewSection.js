@@ -3,7 +3,7 @@ import { Button } from "./Button";
 import { Link } from "react-router-dom";
 import "./HeroSection.css";
 
-function ActorSection({
+function ViewSection({
   lightBg,
   topLine,
   lightText,
@@ -63,4 +63,4 @@ function ActorSection({
   );
 }
 
-export default ActorSection;
+export default ViewSection;

@@ -8,7 +8,7 @@ const Table = ({ movies, setIsAdding, handleEdit, handleDelete }) => {
 
   return (
     <div className="d-flex flex-column vh-100 bg-light justify-content-center align-items-center">
-        <h1>EMovies Management Software</h1>
+        <h1>EMovies Management Page</h1>
           <div style={{ marginTop: '30px', marginBottom: '18px' }}>
               <Button
                 variant="primary"
@@ -24,10 +24,10 @@ const Table = ({ movies, setIsAdding, handleEdit, handleDelete }) => {
           <tr>
             <th>No.</th>
             <th>Name</th>
-            <th>Genre</th>
             <th>Year</th>
-            <th>Director</th>
             <th>Synopsis</th>
+            <th>Image</th>
+             <th>Web page</th>
             <th colSpan={2} className="text-center">
               Actions
             </th>
@@ -39,10 +39,10 @@ const Table = ({ movies, setIsAdding, handleEdit, handleDelete }) => {
               <tr key={movie.id}>
                 <td>{i + 1}</td>
                 <td>{movie.movieName}</td>
-                <td>{movie.movieGene}</td>
                 <td>{movie.movieYear}</td>
-                <td>{movie.movieDire}</td>
                 <td>{movie.movieSinop} </td>
+                <td>{movie.movieImg} </td>
+                <td>{movie.movieHome} </td>
                 <td className="text-right">
                   <Button
                     variant="primary"
