@@ -1,51 +1,59 @@
 import React, { useRef, useState} from "react";
 import './App.css';
-
+import { getAllActors, getAllMovies, getActorByIdF, getMovieByIdF} from "./components/pages/Api_back";
+import { postNewActor, postNewMovie, putMovieN, putActorN } from "./components/pages/Api_back";
+import { deleteAllMov, deleteAllAct, deleteActorByIdF, deleteMovieByIdF } from "./components/pages/Api_back";
 function Requests() {
-  const baseURL = "http://localhost:3000/";
+   
+  const get_act_id = useRef(null);
+  const get_mov_id = useRef(null);
+
+  const post_act_name = useRef(null);
+  const post_act_sinop = useRef(null);
+  const post_act_img = useRef(null);
+  const post_act_home = useRef(null);
+  const post_act_year = useRef(null);
+
+  const post_mov_name = useRef(null);
+  const post_mov_sinop = useRef(null);
+  const post_mov_img = useRef(null);
+  const post_mov_home = useRef(null);
+  const post_mov_year = useRef(null);
+
+  const put_act_id = useRef(null);
+  const put_act_name = useRef(null);
+  const put_act_sinop = useRef(null);
+  const put_act_img = useRef(null);
+  const put_act_home = useRef(null);
+  const put_act_year = useRef(null);
   
+  const put_mov_id = useRef(null);
+  const put_mov_name = useRef(null);
+  const put_mov_sinop = useRef(null);
+  const put_mov_img = useRef(null);
+  const put_mov_home = useRef(null);
+  const put_mov_year = useRef(null);
 
-  const get_id = useRef(null);
-  const get_title = useRef(null);
-
-  const post_title = useRef(null);
-  const post_description = useRef(null);
-
-  const put_id = useRef(null);
-  const put_title = useRef(null);
-  const put_description = useRef(null);
-  const put_published = useRef(null);
-
-  const delete_id = useRef(null);
+  const delete_act_id = useRef(null);
+  const delete_mov_id = useRef(null);
 
   const [getResult, setGetResult] = useState(null);
-  const [postResult, setPostResult] = useState(null);
-  const [putResult, setPutResult] = useState(null);
+  const [postResultA, setPostResultA] = useState(null);
+  const [postResultM, setPostResultM] = useState(null);
+  const [putResultA, setPutResultA] = useState(null);
+  const [putResultM, setPutResultM] = useState(null);
   const [deleteResult, setDeleteResult] = useState(null);
 
   const fortmatResponse = (res) => {
     return JSON.stringify(res, null, 2);
   }
 
-  async function getAllData() {
+  async function getAllAct() {
     try {
-      const res = await fetch(`${baseURL}/actinfo-%5B%5D`);
-
-      if (!res.ok) {
-        const message = `An error has occured: ${res.status} - ${res.statusText}`;
-        throw new Error(message);
-      }
-
-      const data = await res.json();
-
+      const res = await getAllActors();
       const result = {
-        status: res.status + "-" + res.statusText,
-        headers: {
-          "Content-Type": res.headers.get("Content-Type"),
-          "Content-Length": res.headers.get("Content-Length"),
-        },
-        length: res.headers.get("Content-Length"),
-        data: data,
+        status: '200',
+        data: res,
       };
 
       setGetResult(fortmatResponse(result));
@@ -54,29 +62,31 @@ function Requests() {
     }
   }
 
-  async function getDataById() {
-    const id = get_id.current.value;
+  async function getAllMov() {
+    try {
+      const res = await getAllMovies();
+      const result = {
+        status: '200',
+        data: res,
+      };
+
+      setGetResult(fortmatResponse(result));
+    } catch (err) {
+      setGetResult(err.message);
+    }
+  }
+
+
+  async function getActById() {
+    const id = get_act_id.current.value;
 
     if (id) {
       try {
-        const res = await fetch(`${baseURL}/tutorials/${id}`);
-
-        if (!res.ok) {
-          const message = `An error has occured: ${res.status} - ${res.statusText}`;
-          throw new Error(message);
-        }
-
-        const data = await res.json();
-
+        const res = await getActorByIdF(id);
         const result = {
-          data: data,
-          status: res.status,
-          statusText: res.statusText,
-          headers: {
-            "Content-Type": res.headers.get("Content-Type"),
-            "Content-Length": res.headers.get("Content-Length"),
-          },
-        };
+        status: '200',
+        data: res,
+      };
 
         setGetResult(fortmatResponse(result));
       } catch (err) {
@@ -85,34 +95,16 @@ function Requests() {
     }
   }
 
-  async function getDataByTitle() {
-    const title = get_title.current.value;
+  async function getMovById() {
+    const id = get_mov_id.current.value;
 
-    if (title) {
+    if (id) {
       try {
-        // const res = await fetch(`${baseURL}/tutorials?title=${title}`);
-
-        let url = new URL(`${baseURL}/tutorials`);
-        const params = { title: title };
-        url.search = new URLSearchParams(params);
-
-        const res = await fetch(url);
-
-        if (!res.ok) {
-          const message = `An error has occured: ${res.status} - ${res.statusText}`;
-          throw new Error(message);
-        }
-
-        const data = await res.json();
-
+        const res = await getMovieByIdF(id);
         const result = {
-          status: res.status + "-" + res.statusText,
-          headers: {
-            "Content-Type": res.headers.get("Content-Type"),
-            "Content-Length": res.headers.get("Content-Length"),
-          },
-          data: data,
-        };
+        status: '200',
+        data: res,
+      };
 
         setGetResult(fortmatResponse(result));
       } catch (err) {
@@ -121,95 +113,113 @@ function Requests() {
     }
   }
 
-  async function postData() {
-    const postData = {
-      title: post_title.current.value,
-      description: post_description.current.value,
+
+  async function postActor() {
+    const newActor = {
+      actorName: post_act_name.current.value,
+      actorYear: post_act_year.current.value,
+      actorSinop: post_act_sinop.current.value,
+      actorImg: post_act_img.current.value,
+      actorHome: post_act_home.current.value,
     };
 
     try {
-      const res = await fetch(`${baseURL}/tutorials`, {
-        method: "post",
-        headers: {
-          "Content-Type": "application/json",
-          "x-access-token": "token-value",
-        },
-        body: JSON.stringify(postData),
-      });
 
-      if (!res.ok) {
-        const message = `An error has occured: ${res.status} - ${res.statusText}`;
-        throw new Error(message);
-      }
-
-      const data = await res.json();
-
+      const res = await postNewActor(newActor);
       const result = {
-        status: res.status + "-" + res.statusText,
-        headers: {
-          "Content-Type": res.headers.get("Content-Type"),
-          "Content-Length": res.headers.get("Content-Length"),
-        },
-        data: data,
+        status: '200',
+        data: res,
       };
-
-      setPostResult(fortmatResponse(result));
+      setPostResultA(fortmatResponse(result));
     } catch (err) {
-      setPostResult(err.message);
+      setPostResultA(err.message);
     }
   }
 
-  async function putData() {
-    const id = put_id.current.value;
+    async function postMovie() {
+    const newMovie = {
+      movieName: post_mov_name.current.value,
+      movieYear: post_mov_year.current.value,
+      movieSinop: post_mov_sinop.current.value,
+      movieImg: post_mov_img.current.value,
+      movieHome: post_mov_home.current.value,
+    };
+
+    try {
+
+      const res = await postNewMovie(newMovie);
+      const result = {
+        status: '200',
+        data: res,
+      };
+      setPostResultM(fortmatResponse(result));
+    } catch (err) {
+      setPostResultM(err.message);
+    }
+  }
+  async function putMovie() {
+    const id = put_mov_id.current.value;
 
     if (id) {
-      const putData = {
-        title: put_title.current.value,
-        description: put_description.current.value,
-        published: put_published.current.checked,
+      const putMov = {
+        movieName: put_mov_name.current.value,
+        movieYear: put_mov_year.current.value,
+        movieSinop: put_mov_sinop.current.value,
+        movieImg: put_mov_img.current.value,
+        movieHome: put_mov_home.current.value,
       };
 
       try {
-        const res = await fetch(`${baseURL}/tutorials/${id}`, {
-          method: "put",
-          headers: {
-            "Content-Type": "application/json",
-            "x-access-token": "token-value",
-          },
-          body: JSON.stringify(putData),
-        });
 
-        if (!res.ok) {
-          const message = `An error has occured: ${res.status} - ${res.statusText}`;
-          throw new Error(message);
-        }
+      const res = await putMovieN(id, putMov);
+      const result = {
+        status: '200',
+        data: res,
+      };
 
-        const data = await res.json();
-
-        const result = {
-          status: res.status + "-" + res.statusText,
-          headers: { "Content-Type": res.headers.get("Content-Type") },
-          data: data,
-        };
-
-        setPutResult(fortmatResponse(result));
+        setPutResultM(fortmatResponse(result));
       } catch (err) {
-        setPutResult(err.message);
+        setPutResultM(err.message);
       }
     }
   }
 
-  async function deleteAllData() {
-    try {
-      const res = await fetch(`${baseURL}/tutorials`, { method: "delete" });
+    async function putActor() {
+    const id = put_act_id.current.value;
 
-      const data = await res.json();
-
-      const result = {
-        status: res.status + "-" + res.statusText,
-        headers: { "Content-Type": res.headers.get("Content-Type") },
-        data: data,
+    if (id) {
+      const putAct = {
+        actorName: put_act_name.current.value,
+        actorYear: put_act_year.current.value,
+        actorSinop: put_act_sinop.current.value,
+        actorImg: put_act_img.current.value,
+        actorHome: put_act_home.current.value,
       };
+
+      try {
+
+      const res = await putActorN(id, putAct);
+      const result = {
+        status: '200',
+        data: res,
+      };
+
+        setPutResultM(fortmatResponse(result));
+      } catch (err) {
+        setPutResultM(err.message);
+      }
+    }
+  }
+
+  async function deleteAllMovies() {
+    try {
+
+      const res = await deleteAllMov();
+      const result = {
+        status: '200',
+        data: res,
+      };
+
 
       setDeleteResult(fortmatResponse(result));
     } catch (err) {
@@ -217,20 +227,33 @@ function Requests() {
     }
   }
 
-  async function deleteDataById() {
-    const id = delete_id.current.value;
+  async function deleteAllActors() {
+    try {
+
+      const res = await deleteAllAct();
+      const result = {
+        status: '200',
+        data: res,
+      };
+
+
+      setDeleteResult(fortmatResponse(result));
+    } catch (err) {
+      setDeleteResult(err.message);
+    }
+  }
+
+  async function deleteMovieById() {
+    const id = delete_mov_id.current.value;
 
     if (id){
       try {
-        const res = await fetch(`${baseURL}/tutorials/${id}`, { method: "delete" });
 
-        const data = await res.json();
-
-        const result = {
-          status: res.status + "-" + res.statusText,
-          headers: { "Content-Type": res.headers.get("Content-Type") },
-          data: data,
-        };
+      const res = await deleteMovieByIdF(id);
+      const result = {
+        status: '200',
+        data: res,
+      };
 
         setDeleteResult(fortmatResponse(result));
       } catch (err) {
@@ -239,16 +262,42 @@ function Requests() {
     }
   }
 
+
+  async function deleteActorById() {
+    const id = delete_act_id.current.value;
+
+    if (id){
+      try {
+
+      const res = await deleteActorByIdF(id);
+      const result = {
+        status: '200',
+        data: res,
+      };
+
+        setDeleteResult(fortmatResponse(result));
+      } catch (err) {
+        setDeleteResult(err.message);
+      }
+    }
+  }
   const clearGetOutput = () => {
     setGetResult(null);
   }
 
-  const clearPostOutput = () => {
-    setPostResult(null);
+  const clearPostOutputA = () => {
+    setPostResultA(null);
+  }
+  const clearPostOutputM = () => {
+    setPostResultM(null);
   }
 
-  const clearPutOutput = () => {
-    setPutResult(null);
+  const clearPutOutputA = () => {
+    setPutResultA(null);
+  }
+
+  const clearPutOutputM = () => {
+    setPutResultM(null);
   }
 
   const clearDeleteOutput = () => {
@@ -263,17 +312,22 @@ function Requests() {
         <div className="card-header">React Fetch GET </div>
         <div className="card-body">
           <div className="input-group input-group-sm">
-            <button className="btn btn-sm btn-primary" onClick={getAllData}>Get All</button>
+            <button className="btn btn-sm btn-primary" onClick={getAllAct}>Get Actors</button>
 
-            <input type="text" ref={get_id} className="form-control ml-2" placeholder="Id" />
+            <input type="text" ref={get_act_id} className="form-control ml-2" placeholder="Id" />
             <div className="input-group-append">
-              <button className="btn btn-sm btn-primary" onClick={getDataById}>Get by Id</button>
+              <button className="btn btn-sm btn-primary" onClick={getActById}>Get by Id</button>
+            </div>
+            <div className="input-group-append">
+            
+            </div>
+            <button className="btn btn-sm btn-primary" onClick={getAllMov}>Get Movies</button>
+
+            <input type="text" ref={get_mov_id} className="form-control ml-2" placeholder="Id" />
+            <div className="input-group-append">
+              <button className="btn btn-sm btn-primary" onClick={getMovById}>Get by Id</button>
             </div>
 
-            <input type="text" ref={get_title} className="form-control ml-2" placeholder="Title" />
-            <div className="input-group-append">
-              <button className="btn btn-sm btn-primary" onClick={getDataByTitle}>Find By Title</button>
-            </div>
 
             <button className="btn btn-sm btn-warning ml-2" onClick={clearGetOutput}>Clear</button>
           </div>   
@@ -283,41 +337,109 @@ function Requests() {
       </div>
 
       <div className="card mt-3">
-        <div className="card-header">React Fetch POST</div>
+        <div className="card-header">React Fetch POST - Actors</div>
         <div className="card-body">
           <div className="form-group">
-            <input type="text" className="form-control" ref={post_title} placeholder="Title" />
+            <input type="text" className="form-control" ref={post_act_name} placeholder="Name" />
           </div>
           <div className="form-group">
-            <input type="text" className="form-control" ref={post_description} placeholder="Description" />
+            <input type="text" className="form-control" ref={post_act_sinop} placeholder="Synopsis" />
           </div>
-          <button className="btn btn-sm btn-primary" onClick={postData}>Post Data</button>
-          <button className="btn btn-sm btn-warning ml-2" onClick={clearPostOutput}>Clear</button>
+          <div className="form-group">
+            <input type="number" className="form-control" ref={post_act_year} placeholder="Year" />
+          </div>
+            <div className="form-group">
+            <input type="url" className="form-control" ref={post_act_img} placeholder="Image" />
+          </div>
+          <div className="form-group">
+            <input type="url" className="form-control" ref={post_act_home} placeholder="Web home" />
+          </div>
+          <button className="btn btn-sm btn-primary" onClick={postActor}>Post Actor</button>
+          <button className="btn btn-sm btn-warning ml-2" onClick={clearPostOutputA}>Clear</button>
 
-          { postResult && <div className="alert alert-secondary mt-2" role="alert"><pre>{postResult}</pre></div> }
+          { postResultA && <div className="alert alert-secondary mt-2" role="alert"><pre>{postResultA}</pre></div> }
+        </div>
+      </div>
+
+
+      <div className="card mt-3">
+        <div className="card-header">React Fetch POST - Movies</div>
+        <div className="card-body">
+          <div className="form-group">
+            <input type="text" className="form-control" ref={post_mov_name} placeholder="Name" />
+          </div>
+          <div className="form-group">
+            <input type="text" className="form-control" ref={post_mov_sinop} placeholder="Synopsis" />
+          </div>
+          <div className="form-group">
+            <input type="number" className="form-control" ref={post_mov_year} placeholder="Year" />
+          </div>
+            <div className="form-group">
+            <input type="url" className="form-control" ref={post_mov_img} placeholder="Image" />
+          </div>
+          <div className="form-group">
+            <input type="url" className="form-control" ref={post_mov_home} placeholder="Web home" />
+          </div>
+          <button className="btn btn-sm btn-primary" onClick={postMovie}>Post Movie</button>
+          <button className="btn btn-sm btn-warning ml-2" onClick={clearPostOutputM}>Clear</button>
+
+          { postResultM && <div className="alert alert-secondary mt-2" role="alert"><pre>{postResultM}</pre></div> }
         </div>
       </div>
 
       <div className="card mt-3">
-        <div className="card-header">React Fetch PUT </div>
+        <div className="card-header">React Fetch PUT - Actors</div>
         <div className="card-body">
           <div className="form-group">
-            <input type="text" className="form-control" ref={put_id} placeholder="Id" />
+            <input type="text" className="form-control" ref={put_act_id} placeholder="Id" />
           </div>
           <div className="form-group">
-            <input type="text" className="form-control" ref={put_title} placeholder="Title" />
+            <input type="text" className="form-control" ref={put_act_name} placeholder="Name" />
           </div>
           <div className="form-group">
-            <input type="text" className="form-control" ref={put_description} placeholder="Description" />
+            <input type="text" className="form-control" ref={put_act_sinop} placeholder="Synopsis" />
           </div>
-          <div className="form-check mb-2">
-            <input type="checkbox" className="form-check-input" ref={put_published} />
-            <label className="form-check-label" htmlFor="put_published">Publish</label>
+          <div className="form-group">
+            <input type="number" className="form-control" ref={put_act_year} placeholder="Year" />
           </div>
-          <button className="btn btn-sm btn-primary" onClick={putData}>Update Data</button>
-          <button className="btn btn-sm btn-warning ml-2" onClick={clearPutOutput}>Clear</button>
+            <div className="form-group">
+            <input type="url" className="form-control" ref={put_act_img} placeholder="Image" />
+          </div>
+          <div className="form-group">
+            <input type="url" className="form-control" ref={put_act_home} placeholder="Web home" />
+          </div>
+          <button className="btn btn-sm btn-primary" onClick={putActor}>Update Actor</button>
+          <button className="btn btn-sm btn-warning ml-2" onClick={clearPutOutputA}>Clear</button>
 
-          { putResult && <div className="alert alert-secondary mt-2" role="alert"><pre>{putResult}</pre></div> }
+          { putResultA && <div className="alert alert-secondary mt-2" role="alert"><pre>{putResultA}</pre></div> }
+        </div>
+      </div>
+
+      <div className="card mt-3">
+        <div className="card-header">React Fetch PUT - Movies</div>
+        <div className="card-body">
+                    <div className="form-group">
+            <input type="text" className="form-control" ref={put_mov_id} placeholder="Id" />
+          </div>
+          <div className="form-group">
+            <input type="text" className="form-control" ref={put_mov_name} placeholder="Name" />
+          </div>
+          <div className="form-group">
+            <input type="text" className="form-control" ref={put_mov_sinop} placeholder="Synopsis" />
+          </div>
+          <div className="form-group">
+            <input type="number" className="form-control" ref={put_mov_year} placeholder="Year" />
+          </div>
+            <div className="form-group">
+            <input type="url" className="form-control" ref={put_mov_img} placeholder="Image" />
+          </div>
+          <div className="form-group">
+            <input type="url" className="form-control" ref={put_mov_home} placeholder="Web home" />
+          </div>
+          <button className="btn btn-sm btn-primary" onClick={putMovie}>Update Movie</button>
+          <button className="btn btn-sm btn-warning ml-2" onClick={clearPutOutputM}>Clear</button>
+
+          { putResultM && <div className="alert alert-secondary mt-2" role="alert"><pre>{putResultM}</pre></div> }
         </div>
       </div>
 
@@ -325,13 +447,19 @@ function Requests() {
         <div className="card-header">React Fetch DELETE </div>
         <div className="card-body">
           <div className="input-group input-group-sm">
-            <button className="btn btn-sm btn-danger" onClick={deleteAllData}>Delete All</button>
+            <button className="btn btn-sm btn-danger" onClick={deleteAllActors}>Delete All Actors</button>
 
-            <input type="text" ref={delete_id} className="form-control ml-2" placeholder="Id" />
+            <input type="text" ref={delete_act_id} className="form-control ml-2" placeholder="Id" />
             <div className="input-group-append">
-              <button className="btn btn-sm btn-danger" onClick={deleteDataById}>Delete by Id</button>
+              <button className="btn btn-sm btn-danger" onClick={deleteActorById}>Delete by Id</button>
             </div>
+        
+            <button className="btn btn-sm btn-danger" onClick={deleteAllMovies}>Delete All Movies</button>
 
+            <input type="text" ref={delete_mov_id} className="form-control ml-2" placeholder="Id" />
+            <div className="input-group-append">
+              <button className="btn btn-sm btn-danger" onClick={deleteMovieById}>Delete by Id</button>
+            </div>
             <button className="btn btn-sm btn-warning ml-2" onClick={clearDeleteOutput}>Clear</button>
           </div>    
           
