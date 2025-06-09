@@ -1,17 +1,17 @@
 import React from 'react';
-import ViewSection from '../../ViewSection';
+import ViewMovies from '../../ViewMovies';
 
 const View = ({movies}) => {
   movies.forEach((movie, i) => {
     movie.id = i + 1;
   });
 return (
-    <div className="d-flex flex-column vh-100 justify-content-center align-items-center">
+    <div className="d-flex flex-column">
           {movies.length > 0 ? (
             movies.map((movie, i) => (
             i%2 === 0 ?    
               <div key={movie.id}>
-                <ViewSection
+                <ViewMovies
                     lightBg={true}
                     lightText={false}
                     lightTextDesc={false}
@@ -27,7 +27,7 @@ return (
               </div>
               :
               <div key={movie.id}>
-                <ViewSection
+                <ViewMovies
                     lightBg={false}
                     lightText={true}
                     lightTextDesc={true}

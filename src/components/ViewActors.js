@@ -1,9 +1,9 @@
 import React from "react";
-import { Button } from "./Button";
+import Button from 'react-bootstrap/Button';
 import { Link } from "react-router-dom";
 import "./HeroSection.css";
 
-function ViewSection({
+function ViewActors({
   lightBg,
   topLine,
   lightText,
@@ -33,7 +33,7 @@ function ViewSection({
               <div className="home__hero-text-wrapper">
                 <div className="top-line">{topLine}</div>
                 <h1 className={lightText ? "heading" : "heading dark"}>
-                  {headline}
+                  Active from {headline}
                 </h1>
                 <p
                   className={
@@ -45,7 +45,7 @@ function ViewSection({
                   {description}
                 </p>
                 <Link to={homepage}>
-                  <Button buttonSize="btn--wide" buttonColor="red">
+                  <Button variant="outline-success">
                     {buttonLabel}
                   </Button>
                 </Link>
@@ -63,4 +63,4 @@ function ViewSection({
   );
 }
 
-export default ViewSection;
+export default ViewActors;

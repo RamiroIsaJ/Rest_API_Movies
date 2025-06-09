@@ -1,15 +1,23 @@
-import React from "react";
-import ActorSection from "../../ViewSection";
+import React, { useState, useEffect} from 'react';
 import Footer from "../Footer/Footer";
-import { actorObjOne, actorObjTwo, actorObjThree, actorObjFour } from "../HomePage/DataActors";
+import ViewProducts from './ViewProducts';
+import Product from "./Product";
 
 function Products() {
+  const [isAuthenticated, setIsAuthenticated] = useState(localStorage.getItem('is_authenticated'));
+  useEffect(() => {
+      setIsAuthenticated(JSON.parse(localStorage.getItem('is_authenticated')));
+    }, []);
+ 
+
   return (
-    <>
-      <ActorSection {...actorObjThree} />
-      <ActorSection {...actorObjOne} />
-      <ActorSection {...actorObjFour} />
-      <ActorSection {...actorObjTwo} />
+     <>
+      {isAuthenticated ? (
+        <Product />
+      ) : (
+        <ViewProducts />
+      )}
+      
       <Footer />
     </>
   );

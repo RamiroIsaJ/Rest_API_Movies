@@ -1,12 +1,11 @@
 import React from "react";
 import "./Pricing.css";
 import { Link } from "react-router-dom";
-import { Button } from "./Button";
+import Button from 'react-bootstrap/Button';
 import { Gi3dMeeple } from "react-icons/gi";
 import { GiCrystalize } from "react-icons/gi";
 import { GiAbstract004 } from "react-icons/gi";
 import { IconContext } from "react-icons/lib";
-import { Gi3dGlasses } from "react-icons/gi";
 
 function Pricing() {
   return (
@@ -29,7 +28,7 @@ function Pricing() {
                     <li>Director: Drew Hancock</li>
                     <li>Stars: Sophie Thatcher, Jack Quaid, Lukas Gage</li>
                   </ul>
-                  <Button buttonSize="btn--wide" buttonColor="primary">
+                  <Button variant="outline-warning">
                     View details
                   </Button>
                 </div>
@@ -47,7 +46,7 @@ function Pricing() {
                     <li>Director: Lawrence Lamont</li>
                     <li>Stars: Keke Palmer, SZA, Vanessa Bell Calloway</li>
                   </ul>
-                  <Button buttonSize="btn--wide" buttonColor="primary">
+                  <Button variant="outline-warning">
                     View details
                   </Button>
                 </div>
@@ -65,25 +64,7 @@ function Pricing() {
                     <li>Director: Peter Hastings</li>
                     <li>Stars: Pete Davidson, Poppy Liu</li>
                   </ul>
-                  <Button buttonSize="btn--wide" buttonColor="primary">
-                    View details
-                  </Button>
-                </div>
-              </Link>
-              <Link to="https://www.filmaffinity.com/es/film471640.html" className="pricing__container-card">
-                <div className="pricing__container-cardInfo">
-                  <div className="icon">
-                    <Gi3dGlasses />
-                  </div>
-                  <h3>4. Twinless</h3>
-                  <h4>2025</h4>
-                  <p>Serie</p>
-                  <ul className="pricing__container-features">
-                    <li>1h 50 m</li>
-                    <li>Director: James Sweeney</li>
-                    <li>Stars: Dylan O'Brien, Lauren Graham</li>
-                  </ul>
-                   <Button buttonSize="btn--wide" buttonColor="primary">
+                  <Button variant="outline-warning">
                     View details
                   </Button>
                 </div>

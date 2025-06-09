@@ -15,9 +15,9 @@ function Services() {
       {isAuthenticated ? (
         <Service />
       ) : (
-          null
+        <ViewServices />
       )}
-      <ViewServices />
+      
       <Footer />
     </>
   );

@@ -6,6 +6,7 @@ import Services from "./components/pages/Services/Services";
 import Products from "./components/pages/Products/Products";
 import SignUp from "./components/pages/SignUp/SignUp";
 import SignOut from "./components/pages/SignOut/SignOut";
+import Requests from "./Requests";
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
         <Route path="/actors" element={<Products/>} />
         <Route path="/sign-up" element={<SignUp/>} />
         <Route path="/sign-out" element={<SignOut/>} />
+        <Route path="/requests" element={<Requests/>} />
       </Routes>
     </BrowserRouter>
   );

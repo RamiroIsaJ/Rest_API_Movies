@@ -1,5 +1,5 @@
 import React from "react";
-import { Button } from "./Button";
+import Button from 'react-bootstrap/Button';
 import { Link } from "react-router-dom";
 import "./HeroSection.css";
 
@@ -44,7 +44,7 @@ function HeroSection({
                   {description}
                 </p>
                 <Link to="/sign-up">
-                  <Button buttonSize="btn--wide" buttonColor="blue">
+                  <Button variant="outline-primary">
                     {buttonLabel}
                   </Button>
                 </Link>

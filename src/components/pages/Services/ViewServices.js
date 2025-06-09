@@ -10,6 +10,8 @@ const ViewServices = () =>{
     if (data !== null && Object.keys(data).length !== 0) setMovies(data);
   }, []);
 
+    const moviesdata = new FormData();
+    moviesdata.append( "json", JSON.stringify( movies) );
 return (
   
   <View movies={movies}/>
