@@ -1,14 +1,25 @@
 import React, { useState, useEffect} from 'react';
 import View from './View';
-import { actorsPred } from '../../../data/actors';
 
 const ViewProducts = () =>{
-  const [actors, setActors] = useState(actorsPred);
+  const [actors, setActors] = useState([]);
 
   useEffect(() => {
-    const data = JSON.parse(localStorage.getItem('actors_data'));
-    if (data !== null && Object.keys(data).length !== 0) setActors(data);
-  }, []);
+      const fetchData = async () => {
+        try {
+          const response = await fetch('http://localhost:5000/actors');
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          const result = await response.json();
+          setActors(result);
+        } catch (err) {
+          console.error(err)
+        }
+      };
+
+      fetchData();
+    }, []);
 
 return (
   

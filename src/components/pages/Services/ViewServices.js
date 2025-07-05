@@ -1,17 +1,26 @@
 import React, { useState, useEffect} from 'react';
 import View from './View';
-import { moviesPred } from '../../../data/movies';
 
 const ViewServices = () =>{
-  const [movies, setMovies] = useState(moviesPred);
+  const [movies, setMovies] = useState([]);
 
   useEffect(() => {
-    const data = JSON.parse(localStorage.getItem('movies_data'));
-    if (data !== null && Object.keys(data).length !== 0) setMovies(data);
-  }, []);
+      const fetchData = async () => {
+        try {
+          const response = await fetch('http://localhost:5000/movies');
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          const result = await response.json();
+          setMovies(result);
+        } catch (err) {
+          console.error(err)
+        }
+      };
 
-    const moviesdata = new FormData();
-    moviesdata.append( "json", JSON.stringify( movies) );
+      fetchData();
+    }, []);
+
 return (
   
   <View movies={movies}/>

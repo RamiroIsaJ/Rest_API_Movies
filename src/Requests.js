@@ -1,4 +1,4 @@
-import React, { useRef, useState} from "react";
+import React, { useRef, useEffect, useState} from "react";
 import './App.css';
 import { getAllActors, getAllMovies, getActorByIdF, getMovieByIdF} from "./components/pages/Api_back";
 import { postNewActor, postNewMovie, putMovieN, putActorN } from "./components/pages/Api_back";
@@ -43,7 +43,7 @@ function Requests() {
   const [putResultA, setPutResultA] = useState(null);
   const [putResultM, setPutResultM] = useState(null);
   const [deleteResult, setDeleteResult] = useState(null);
-
+  
   const fortmatResponse = (res) => {
     return JSON.stringify(res, null, 2);
   }
@@ -64,12 +64,11 @@ function Requests() {
 
   async function getAllMov() {
     try {
-      const res = await getAllMovies();
-      const result = {
-        status: '200',
-        data: res,
-      };
-
+      const response = await fetch('/movies');
+      if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const result = await response.json();
       setGetResult(fortmatResponse(result));
     } catch (err) {
       setGetResult(err.message);

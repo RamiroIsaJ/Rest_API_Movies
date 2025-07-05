@@ -10,7 +10,7 @@ const Add = ({ movies, setMovies, setIsAdding }) => {
   const [movieImg, setMovieImg] = useState('');
   const [movieHome, setMovieHome] = useState('');
 
-  const handleAdd = e => {
+  const handleAdd = async(e) => {
     e.preventDefault();
 
     if (!movieName || !movieYear || !movieSinop || !movieImg || !movieHome ) {
@@ -24,18 +24,36 @@ const Add = ({ movies, setMovies, setIsAdding }) => {
 
     const id = movies.length + 1;
     const newMovie = {
-      id,
-      movieName,
-      movieYear,
-      movieSinop,
-      movieImg,
-      movieHome
+      id: id,
+      movieName: movieName,
+      movieYear: movieYear,
+      movieSinop: movieSinop,
+      movieImg: movieImg,
+      movieHome: movieHome
     };
 
-    movies.push(newMovie);
-    localStorage.setItem('movies_data', JSON.stringify(movies));
-    setMovies(movies);
+    try {
+      const response = await fetch('http://localhost:5000/movies', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(newMovie),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      // const data = await response.json();
+    }catch (err) {
+       console.error(err)
+    }
+
+    // movies.push(newMovie);
+    // localStorage.setItem('movies_data', JSON.stringify(movies));
+    // setMovies(movies);
     setIsAdding(false);
+
 
     Swal.fire({
       icon: 'success',
