@@ -1,0 +1,8 @@
+﻿const CONSTANTS = {};
+CONSTANTS.ENDPOINT = {};
+
+CONSTANTS.ENDPOINT.MOVIES = "/movies";
+
+CONSTANTS.ENDPOINT.ACTORS = "/actors";
+
+module.exports = CONSTANTS;

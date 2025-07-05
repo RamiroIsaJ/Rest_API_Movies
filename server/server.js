@@ -1,20 +1,20 @@
+        
     const express = require('express');
     const cors = require('cors');
     const app = express();
     const port = 5000; // Or any available port
 
+    const indexRouter = require('./routes/index')
+
     app.use(cors()); // Enable CORS for all origins
     app.use(express.json()); // Enable JSON body parsing
+
+    app.use('/', indexRouter)
 
     let data = [
         { id: 1, name: 'Item 1', description: 'This is item 1' },
         { id: 2, name: 'Item 2', description: 'This is item 2' },
     ];
-
-    // GET all items
-    app.get('/api/items', (req, res) => {
-        res.json(data);
-    });
 
     // GET item by ID
     app.get('/api/items/:id', (req, res) => {

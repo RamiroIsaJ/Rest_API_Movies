@@ -1,4 +1,6 @@
-const moviesPred = [
+const moviesPred = {};
+
+moviesPred.textAssets = [
   {
     id: 1,
     movieName: 'Soul',
@@ -33,4 +35,4 @@ const moviesPred = [
   },
 ];
 
-export {moviesPred };
+module.exports = moviesPred

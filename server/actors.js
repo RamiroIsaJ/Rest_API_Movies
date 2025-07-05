@@ -1,4 +1,6 @@
-const actorsPred = [
+const actorsPred = {};
+
+actorsPred.textAssets = [
   {
     id: 1,
     actorName: "Dylan O' Brien",
@@ -33,4 +35,4 @@ const actorsPred = [
   },
 ];
 
-export {actorsPred};
+module.exports = actorsPred
