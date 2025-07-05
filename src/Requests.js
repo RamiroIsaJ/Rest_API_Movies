@@ -1,9 +1,8 @@
-import React, { useRef, useEffect, useState} from "react";
+import React, { useRef, useState} from "react";
 import './App.css';
-import { getAllActors, getAllMovies, getActorByIdF, getMovieByIdF} from "./components/pages/Api_back";
-import { postNewActor, postNewMovie, putMovieN, putActorN } from "./components/pages/Api_back";
-import { deleteAllMov, deleteAllAct, deleteActorByIdF, deleteMovieByIdF } from "./components/pages/Api_back";
 function Requests() {
+
+  const baseURL = "http://localhost:5000";
    
   const get_act_id = useRef(null);
   const get_mov_id = useRef(null);
@@ -50,10 +49,23 @@ function Requests() {
 
   async function getAllAct() {
     try {
-      const res = await getAllActors();
+      const res = await fetch(`${baseURL}/actors`);
+
+      if (!res.ok) {
+        const message = `An error has occured: ${res.status} - ${res.statusText}`;
+        throw new Error(message);
+      }
+
+      const data = await res.json();
+
       const result = {
-        status: '200',
-        data: res,
+        status: res.status + "-" + res.statusText,
+        headers: {
+          "Content-Type": res.headers.get("Content-Type"),
+          "Content-Length": res.headers.get("Content-Length"),
+        },
+        length: res.headers.get("Content-Length"),
+        data: data,
       };
 
       setGetResult(fortmatResponse(result));
@@ -64,11 +76,25 @@ function Requests() {
 
   async function getAllMov() {
     try {
-      const response = await fetch('/movies');
-      if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
+      const res = await fetch(`${baseURL}/movies`);
+
+      if (!res.ok) {
+        const message = `An error has occured: ${res.status} - ${res.statusText}`;
+        throw new Error(message);
       }
-      const result = await response.json();
+
+      const data = await res.json();
+
+      const result = {
+        status: res.status + "-" + res.statusText,
+        headers: {
+          "Content-Type": res.headers.get("Content-Type"),
+          "Content-Length": res.headers.get("Content-Length"),
+        },
+        length: res.headers.get("Content-Length"),
+        data: data,
+      };
+
       setGetResult(fortmatResponse(result));
     } catch (err) {
       setGetResult(err.message);
@@ -81,11 +107,24 @@ function Requests() {
 
     if (id) {
       try {
-        const res = await getActorByIdF(id);
+        const res = await fetch(`${baseURL}/actors/${id}`);
+
+        if (!res.ok) {
+          const message = `An error has occured: ${res.status} - ${res.statusText}`;
+          throw new Error(message);
+        }
+
+        const data = await res.json();
+
         const result = {
-        status: '200',
-        data: res,
-      };
+          data: data,
+          status: res.status,
+          statusText: res.statusText,
+          headers: {
+            "Content-Type": res.headers.get("Content-Type"),
+            "Content-Length": res.headers.get("Content-Length"),
+          },
+        };
 
         setGetResult(fortmatResponse(result));
       } catch (err) {
@@ -99,11 +138,24 @@ function Requests() {
 
     if (id) {
       try {
-        const res = await getMovieByIdF(id);
+        const res = await fetch(`${baseURL}/movies/${id}`);
+
+        if (!res.ok) {
+          const message = `An error has occured: ${res.status} - ${res.statusText}`;
+          throw new Error(message);
+        }
+
+        const data = await res.json();
+
         const result = {
-        status: '200',
-        data: res,
-      };
+          data: data,
+          status: res.status,
+          statusText: res.statusText,
+          headers: {
+            "Content-Type": res.headers.get("Content-Type"),
+            "Content-Length": res.headers.get("Content-Length"),
+          },
+        };
 
         setGetResult(fortmatResponse(result));
       } catch (err) {
@@ -122,12 +174,31 @@ function Requests() {
       actorHome: post_act_home.current.value,
     };
 
-    try {
 
-      const res = await postNewActor(newActor);
+    try {
+      const res = await fetch(`${baseURL}/actors`, {
+        method: "post",
+        headers: {
+          "Content-Type": "application/json",
+          "x-access-token": "token-value",
+        },
+        body: JSON.stringify(newActor),
+      });
+
+      if (!res.ok) {
+        const message = `An error has occured: ${res.status} - ${res.statusText}`;
+        throw new Error(message);
+      }
+
+      const data = await res.json();
+
       const result = {
-        status: '200',
-        data: res,
+        status: res.status + "-" + res.statusText,
+        headers: {
+          "Content-Type": res.headers.get("Content-Type"),
+          "Content-Length": res.headers.get("Content-Length"),
+        },
+        data: data,
       };
       setPostResultA(fortmatResponse(result));
     } catch (err) {
@@ -145,11 +216,29 @@ function Requests() {
     };
 
     try {
+      const res = await fetch(`${baseURL}/movies`, {
+        method: "post",
+        headers: {
+          "Content-Type": "application/json",
+          "x-access-token": "token-value",
+        },
+        body: JSON.stringify(newMovie),
+      });
 
-      const res = await postNewMovie(newMovie);
+      if (!res.ok) {
+        const message = `An error has occured: ${res.status} - ${res.statusText}`;
+        throw new Error(message);
+      }
+
+      const data = await res.json();
+
       const result = {
-        status: '200',
-        data: res,
+        status: res.status + "-" + res.statusText,
+        headers: {
+          "Content-Type": res.headers.get("Content-Type"),
+          "Content-Length": res.headers.get("Content-Length"),
+        },
+        data: data,
       };
       setPostResultM(fortmatResponse(result));
     } catch (err) {
@@ -169,12 +258,27 @@ function Requests() {
       };
 
       try {
+        const res = await fetch(`${baseURL}/movies/${id}`, {
+          method: "put",
+          headers: {
+            "Content-Type": "application/json",
+            "x-access-token": "token-value",
+          },
+          body: JSON.stringify(putMov),
+        });
 
-      const res = await putMovieN(id, putMov);
-      const result = {
-        status: '200',
-        data: res,
-      };
+        if (!res.ok) {
+          const message = `An error has occured: ${res.status} - ${res.statusText}`;
+          throw new Error(message);
+        }
+
+        const data = await res.json();
+
+        const result = {
+          status: res.status + "-" + res.statusText,
+          headers: { "Content-Type": res.headers.get("Content-Type") },
+          data: data,
+        };
 
         setPutResultM(fortmatResponse(result));
       } catch (err) {
@@ -196,12 +300,27 @@ function Requests() {
       };
 
       try {
+        const res = await fetch(`${baseURL}/actors/${id}`, {
+          method: "put",
+          headers: {
+            "Content-Type": "application/json",
+            "x-access-token": "token-value",
+          },
+          body: JSON.stringify(putAct),
+        });
 
-      const res = await putActorN(id, putAct);
-      const result = {
-        status: '200',
-        data: res,
-      };
+        if (!res.ok) {
+          const message = `An error has occured: ${res.status} - ${res.statusText}`;
+          throw new Error(message);
+        }
+
+        const data = await res.json();
+
+        const result = {
+          status: res.status + "-" + res.statusText,
+          headers: { "Content-Type": res.headers.get("Content-Type") },
+          data: data,
+        };
 
         setPutResultM(fortmatResponse(result));
       } catch (err) {
@@ -212,13 +331,16 @@ function Requests() {
 
   async function deleteAllMovies() {
     try {
+      const res = await fetch(`${baseURL}/movies`, 
+      { method: "delete" });
 
-      const res = await deleteAllMov();
+      const data = await res.json();
+
       const result = {
-        status: '200',
-        data: res,
+        status: res.status + "-" + res.statusText,
+        headers: { "Content-Type": res.headers.get("Content-Type") },
+        data: data,
       };
-
 
       setDeleteResult(fortmatResponse(result));
     } catch (err) {
@@ -228,11 +350,15 @@ function Requests() {
 
   async function deleteAllActors() {
     try {
+      const res = await fetch(`${baseURL}/actors`, 
+      { method: "delete" });
 
-      const res = await deleteAllAct();
+      const data = await res.json();
+
       const result = {
-        status: '200',
-        data: res,
+        status: res.status + "-" + res.statusText,
+        headers: { "Content-Type": res.headers.get("Content-Type") },
+        data: data,
       };
 
 
@@ -247,12 +373,16 @@ function Requests() {
 
     if (id){
       try {
+        const res = await fetch(`${baseURL}/movies/${id}`, 
+        { method: "delete" });
 
-      const res = await deleteMovieByIdF(id);
-      const result = {
-        status: '200',
-        data: res,
-      };
+        const data = await res.json();
+
+        const result = {
+          status: res.status + "-" + res.statusText,
+          headers: { "Content-Type": res.headers.get("Content-Type") },
+          data: data,
+        };
 
         setDeleteResult(fortmatResponse(result));
       } catch (err) {
@@ -267,12 +397,16 @@ function Requests() {
 
     if (id){
       try {
+        const res = await fetch(`${baseURL}/actors/${id}`, 
+        { method: "delete" });
 
-      const res = await deleteActorByIdF(id);
-      const result = {
-        status: '200',
-        data: res,
-      };
+        const data = await res.json();
+
+        const result = {
+          status: res.status + "-" + res.statusText,
+          headers: { "Content-Type": res.headers.get("Content-Type") },
+          data: data,
+        };
 
         setDeleteResult(fortmatResponse(result));
       } catch (err) {

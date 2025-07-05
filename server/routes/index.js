@@ -6,12 +6,11 @@ const moviesData = require('../movies')
 const actorsData = require('../actors')
 
 const router = express.Router()
-// MasterDetail Page Endpoint
+
 router.get(CONSTANTS.ENDPOINT.MOVIES, (req, res) => {
   res.json(moviesData.textAssets)
 })
 
-// Grid Page Endpoint
 router.get(CONSTANTS.ENDPOINT.ACTORS, (req, res) => {
   res.json(actorsData.textAssets)
 })

@@ -2,12 +2,12 @@
     const express = require('express');
     const cors = require('cors');
     const app = express();
-    const port = 5000; // Or any available port
+    const port = 5000;
 
     const indexRouter = require('./routes/index')
 
-    app.use(cors()); // Enable CORS for all origins
-    app.use(express.json()); // Enable JSON body parsing
+    app.use(cors());
+    app.use(express.json());
 
     // routes 
     app.use('/', indexRouter)
