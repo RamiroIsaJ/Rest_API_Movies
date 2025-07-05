@@ -24,7 +24,21 @@ const Service = () => {
     setIsEditing(true);
   };
 
-  const handleDelete = id => {
+  const handleDelete = async(id) => {
+    try {
+      const response = await fetch(`http://localhost:5000/movies/${id}`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json', // Optional, depending on your API
+          },
+        });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      // const data = await response.json();
+    }catch (err) {
+       console.error(err)
+    }
     Swal.fire({
       icon: 'warning',
       title: 'Are you sure?',

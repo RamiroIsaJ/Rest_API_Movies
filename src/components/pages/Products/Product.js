@@ -24,7 +24,21 @@ const Product = () => {
     setIsEditing(true);
   };
 
-  const handleDelete = id => {
+  const handleDelete = async(id) => {
+    try {
+      const response = await fetch(`http://localhost:5000/actors/${id}`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json', // Optional, depending on your API
+          },
+        });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      // const data = await response.json();
+    }catch (err) {
+       console.error(err)
+    }
     Swal.fire({
       icon: 'warning',
       title: 'Are you sure?',
@@ -35,7 +49,6 @@ const Product = () => {
     }).then(result => {
       if (result.value) {
         const [actor] = actors.filter(actor => actor.id === id);
-
         Swal.fire({
           icon: 'success',
           title: 'Deleted!',

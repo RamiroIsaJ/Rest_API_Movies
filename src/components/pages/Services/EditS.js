@@ -11,7 +11,7 @@ const Edit = ({ movies, selecMovie, setMovies, setIsEditing}) => {
   const [movieImg, setMovieImg] = useState(selecMovie.movieImg);
   const [movieHome, setMovieHome] = useState(selecMovie.movieHome);
 
-  const handleUpdate = e => {
+  const handleUpdate = async(e) => {
     e.preventDefault();
 
     if (!movieName || !movieYear || !movieSinop || !movieImg || !movieHome) {
@@ -32,12 +32,40 @@ const Edit = ({ movies, selecMovie, setMovies, setIsEditing}) => {
       movieHome
     };
 
+    const updMovie = {
+      movieName: movieName,
+      movieYear: movieYear,
+      movieSinop: movieSinop,
+      movieImg: movieImg,
+      movieHome: movieHome
+    };
+
+
+    let id_update = null;
     for (let i = 0; i < movies.length; i++) {
       if (movies[i].id === id) {
         movies.splice(i, 1, movie);
+        id_update = id;
         break;
       }
     }
+    
+    try {
+      const response = await fetch(`http://localhost:5000/movies/${id_update}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      body: JSON.stringify(updMovie),
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      // const data = await response.json();
+    }catch (err) {
+       console.error(err)
+    }
+
 
     localStorage.setItem('movies_data', JSON.stringify(movies));
     setMovies(movies);

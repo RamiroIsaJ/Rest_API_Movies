@@ -11,7 +11,7 @@ const EditP = ({ actors, selecActor, setActors, setIsEditing}) => {
   const [actorImg, setActorImg] = useState(selecActor.actorImg);
   const [actorHome, setActorHome] = useState(selecActor.actorHome);
 
-  const handleUpdate = e => {
+  const handleUpdate = async(e) => {
     e.preventDefault();
 
     if (!actorName || !actorYear || !actorSinop || !actorImg || !actorHome) {
@@ -32,11 +32,37 @@ const EditP = ({ actors, selecActor, setActors, setIsEditing}) => {
       actorHome
     };
 
+    const updActor = {
+      actorName: actorName,
+      actorYear: actorYear,
+      actorSinop: actorSinop,
+      actorImg: actorImg,
+      actorHome: actorHome
+    };
+
+    let id_update = null;
     for (let i = 0; i < actors.length; i++) {
       if (actors[i].id === id) {
         actors.splice(i, 1, actor);
+        id_update = id;
         break;
       }
+    }
+
+    try {
+      const response = await fetch(`http://localhost:5000/actors/${id_update}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      body: JSON.stringify(updActor),
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      // const data = await response.json();
+    }catch (err) {
+       console.error(err)
     }
 
     localStorage.setItem('actors_data', JSON.stringify(actors));

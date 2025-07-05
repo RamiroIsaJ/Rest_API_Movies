@@ -23,7 +23,7 @@ const Add = ({ movies, setMovies, setIsAdding }) => {
     }
 
     const id = movies.length + 1;
-    const newMovie = {
+    const newMovieP = {
       id: id,
       movieName: movieName,
       movieYear: movieYear,
@@ -32,13 +32,21 @@ const Add = ({ movies, setMovies, setIsAdding }) => {
       movieHome: movieHome
     };
 
+    const newMovie = {
+      id,
+      movieName,
+      movieYear,
+      movieSinop,
+      movieImg,
+      movieHome
+    };
     try {
       const response = await fetch('http://localhost:5000/movies', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(newMovie),
+        body: JSON.stringify(newMovieP),
       });
 
       if (!response.ok) {
@@ -49,9 +57,9 @@ const Add = ({ movies, setMovies, setIsAdding }) => {
        console.error(err)
     }
 
-    // movies.push(newMovie);
-    // localStorage.setItem('movies_data', JSON.stringify(movies));
-    // setMovies(movies);
+     movies.push(newMovie);
+     localStorage.setItem('movies_data', JSON.stringify(movies));
+     setMovies(movies);
     setIsAdding(false);
 
 

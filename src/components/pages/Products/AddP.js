@@ -10,7 +10,7 @@ const AddP = ({actors, setActors, setIsAdding }) => {
   const [actorImg, setActorImg] = useState('');
   const [actorHome, setActorHome] = useState('');
 
-  const handleAdd = e => {
+  const handleAdd = async(e)  => {
     e.preventDefault();
 
     if (!actorName || !actorYear || !actorSinop || !actorImg || !actorHome ) {
@@ -31,6 +31,34 @@ const AddP = ({actors, setActors, setIsAdding }) => {
       actorImg,
       actorHome
     };
+
+    const newActorP = {
+      id: id,
+      actorName: actorName,
+      actorYear: actorYear,
+      actorSinop: actorSinop,
+      actorImg: actorImg,
+      actorHome: actorHome
+    };
+
+
+    try {
+      const response = await fetch('http://localhost:5000/actors', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(newActorP),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      // const data = await response.json();
+    }catch (err) {
+       console.error(err)
+    }
+
 
     actors.push(newActor);
     localStorage.setItem('actors_data', JSON.stringify(actors));
